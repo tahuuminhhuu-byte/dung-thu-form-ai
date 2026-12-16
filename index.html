@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dùng thử form đăng ký khóa học AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f2,#16110e);--card:light-dark(#fff,#221a15);--ink:light-dark(#1e1916,#f4ece6);--muted:light-dark(#6e6259,#b3a59a);--line:light-dark(#ece3dc,#3a2e26);--gold:#f2600f;--gold2:#ff9a4d;--soft:light-dark(#fff0e6,#3a2416);--ok:#1f9d63;--err:#d93c3c;--hero:light-dark(#1e1916,#0d0907)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--hero);color:#fff;padding:28px 16px 84px}
+header .in,main{max-width:760px;margin:0 auto}
+.tag{display:inline-block;background:var(--gold);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:12px 0 8px;font-weight:800}
+h1 b{color:var(--gold2)}
+header p{margin:0;color:#e9ddd4;max-width:60ch}
+.diff{margin-top:18px;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.diff div{background:#2b241f;border-radius:12px;padding:10px 12px;font-size:14px;color:#f4ece6}
+.diff strong{color:var(--gold2);display:block;font-size:13px}
+main{padding:0 16px 60px;margin-top:-60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgb(0 0 0/.06)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.steps button{font:inherit;border:0;cursor:pointer;min-height:44px;font-size:13px;text-align:center;padding:8px 4px;border-radius:10px;background:var(--bg);color:var(--muted);font-weight:600}
+.steps button.on{background:var(--gold);color:#fff}
+.steps button.done{background:var(--soft);color:var(--gold)}
+h2{font-size:24px;line-height:1.15;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+label.f{display:block;font-weight:600;margin:16px 0 6px}
+label.f i{font-style:normal;color:var(--err)}
+label.f em{font-style:normal;font-weight:500;color:var(--muted);font-size:14px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible,.chip:focus-within{outline:3px solid var(--gold2);outline-offset:1px;border-color:var(--gold)}
+.hint{font-size:14px;color:var(--muted);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;cursor:pointer;font-size:15px;background:var(--card);user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.ex{display:grid;gap:8px;margin-top:10px}
+.ex button{text-align:left;font:inherit;font-size:15px;padding:12px 14px;border-radius:12px;border:1.5px dashed var(--gold2);background:var(--soft);color:var(--ink);cursor:pointer;min-height:44px}
+.ex button b{color:var(--gold)}
+.box{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.box h3{margin:0 0 6px;font-size:16px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.box textarea{min-height:120px;overflow:hidden;resize:none}
+.x{font:inherit;font-size:14px;border:0;background:none;color:var(--muted);cursor:pointer;min-height:36px;padding:0 8px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;padding:14px;border:1.5px dashed var(--line);border-radius:12px;cursor:pointer;text-align:center;font-size:15px;font-weight:600;color:var(--gold)}
+.drop small{font-weight:400;color:var(--muted);font-size:13px}
+.drop.on,.drop:hover{border-color:var(--gold);background:var(--soft)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.files{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.files li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.files li span{overflow-wrap:anywhere}
+.add{font:inherit;font-weight:600;color:var(--gold);background:none;border:1.5px dashed var(--gold2);border-radius:12px;padding:10px 14px;margin-top:12px;cursor:pointer;width:100%;min-height:44px}
+.nav{display:flex;gap:10px;justify-content:space-between;margin-top:24px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 22px;min-height:48px;cursor:pointer}
+.pri{background:var(--gold);color:#fff;margin-left:auto}
+.sec{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+.err{color:var(--err);font-size:14px;margin-top:8px;min-height:1em}
+.slot{display:grid;gap:8px}
+.slot .chip{border-radius:12px;justify-content:space-between}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:none}
+.new{display:inline-block;font-size:12px;font-weight:700;background:var(--ok);color:#fff;border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.done-box{text-align:center;padding:20px 0}
+.done-box .big{font-size:48px;line-height:1;color:var(--ok);font-weight:800}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;font-size:13px;white-space:pre-wrap;overflow-x:auto}
+.note{font-size:13px;color:var(--muted);text-align:center;margin-top:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.step{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<span class="tag">Bản dùng thử</span>
+<h1>Đăng ký khóa học <b>AI ứng dụng thực tế</b></h1>
+<p>Bạn bấm thử như đang đăng ký thật. Bản này không gửi thông tin đi đâu, chỉ để xem form có dễ điền không.</p>
+<div class="diff">
+<div><strong>Không ô nào bắt buộc</strong>Bỏ trống vẫn bấm tiếp và gửi được</div>
+<div><strong>Gợi ý theo nghề của bạn</strong>Chọn lĩnh vực, ví dụ tự đổi theo</div>
+<div><strong>Kể bao nhiêu việc cũng được</strong>Mô tả thoải mái, gửi kèm file ví dụ</div>
+</div>
+</div></header>
+
+<main><div class="card">
+<div class="steps" id="steps"><button type="button">Thông tin</button><button type="button">Kinh nghiệm AI</button><button type="button">Việc muốn tự động</button><button type="button">Chọn ca</button></div>
+<form id="fm" novalidate>
+
+<section class="step" data-s="0">
+<h2>Đăng ký &amp; khảo sát</h2>
+<p class="sub">Mất khoảng 2 phút. Thông tin giúp Admin lấy ví dụ sát với công việc của bạn.</p>
+<label class="f" for="ten">Họ và tên</label>
+<input type="text" id="ten" autocomplete="name">
+<label class="f" for="sdt">Số điện thoại</label>
+<input type="tel" id="sdt" placeholder="VD: 0901234567" autocomplete="tel">
+<label class="f" for="zalo">Tên Zalo</label>
+<input type="text" id="zalo">
+<div class="hint">Để Admin tìm và thêm bạn vào nhóm</div>
+<label class="f">Bạn làm lĩnh vực nào?</label>
+<div class="chips" id="nghe"></div>
+<label class="f" for="nghe2">Công việc cụ thể <em>(tuỳ chọn)</em></label>
+<input type="text" id="nghe2" placeholder="VD: Đầu tư chứng khoán cá nhân">
+</section>
+
+<section class="step" data-s="1" hidden>
+<h2>Kinh nghiệm dùng AI</h2>
+<p class="sub">Không có đúng sai. Cứ ghi thật để Admin chọn độ khó phù hợp.</p>
+<label class="f">Bạn đã dùng công cụ AI nào?</label>
+<div class="chips" id="tools"></div>
+<label class="f" for="dung">Bạn đã dùng AI vào việc gì? <em>(tuỳ chọn)</em></label>
+<textarea id="dung" placeholder="Chưa dùng thì bỏ trống cũng được"></textarea>
+</section>
+
+<section class="step" data-s="2" hidden>
+<h2>Việc bạn muốn AI làm thay</h2>
+<p class="sub">Ghi bao nhiêu việc cũng được, mỗi việc mô tả thoải mái và gửi kèm file ví dụ nếu có. Chưa nghĩ ra thì bỏ qua. Admin sẽ lấy chính việc này làm ví dụ trong lớp. Ghi càng cụ thể, lớp càng sát với bạn.</p>
+<label class="f">Chọn nhanh loại việc <em>(chọn bao nhiêu cũng được)</em></label>
+<div class="chips" id="loai"></div>
+<label class="f">Các việc bạn muốn AI làm thay <em>(thêm bao nhiêu việc cũng được)</em></label>
+<div class="hint" id="exTitle">Bấm một ví dụ để điền thử, rồi sửa lại theo ý bạn:</div>
+<div class="ex" id="ex"></div>
+<div id="tasks"></div>
+<button type="button" class="add" id="addBtn">+ Thêm việc</button>
+<label class="chk"><input type="checkbox" id="chua"> <span>Mình chưa nghĩ ra việc cụ thể, muốn Admin gợi ý theo ngành của mình </span></label>
+</section>
+
+<section class="step" data-s="3" hidden>
+<h2>Chọn ca Buổi 1 và xác nhận</h2>
+<p class="sub">Buổi 2 và Buổi 3 sẽ đăng ký sau khi bạn học xong buổi trước.</p>
+<label class="f">Chọn ca Buổi 1 (Automation)</label>
+<div class="slot" id="ca"></div>
+<label class="chk"><input type="checkbox" id="camket"> <span>Tôi cam kết đi học đầy đủ; nếu vắng hoặc muốn đổi ca sẽ báo trước 20h hôm trước.</span></label>
+<label class="chk"><input type="checkbox" id="dongy"> <span>Tôi đồng ý cho sử dụng thông tin trên chỉ để hiểu nhu cầu học và liên hệ về khóa học.</span></label>
+</section>
+
+<section class="step done-box" data-s="4" hidden>
+<div class="big">✓</div>
+<h2>Bạn đã điền xong bản dùng thử</h2>
+<p class="sub">Bản dùng thử không gửi đi đâu. Đây là những gì bạn vừa điền:</p>
+<pre id="out"></pre>
+<button type="button" class="btn sec" id="again">Thử lại từ đầu</button>
+</section>
+
+<div class="err" id="err" role="alert"></div>
+<div class="nav" id="nav">
+<button type="button" class="btn sec" id="back" hidden>← Quay lại</button>
+<button type="submit" class="btn pri" id="next">Tiếp tục →</button>
+</div>
+</form>
+</div>
+<p class="note">Dữ liệu trong ví dụ là mẫu, chỉ để minh hoạ.</p>
+</main>
+
+<script>
+{
+const NGHE={
+ sales:{t:'Kinh doanh / bán hàng',loai:['Trả lời tin nhắn khách','Báo giá, chốt đơn','Chăm sóc khách cũ'],ex:[['Trả lời khách hỏi giá','Tin nhắn khách trên Zalo/Fanpage + bảng giá Excel → câu trả lời soạn sẵn đúng giá, chỉ việc bấm gửi.'],['Nhắc khách cũ mua lại','Danh sách khách trong Sheet → mỗi tuần tự soạn tin nhắn hỏi thăm cho từng người.']]},
+ dautu:{t:'Đầu tư / tài chính',loai:['Tổng hợp tin tức mỗi ngày','Theo dõi giá, báo khi biến động','Ghi chép, báo cáo danh mục'],ex:[['Tóm tắt tin mã đang giữ','Danh sách mã cổ phiếu đang theo dõi → 7h sáng mỗi ngày nhận tóm tắt tin tức liên quan qua Zalo/Telegram.'],['Báo động giá','Giá mục tiêu ghi trong Sheet → khi giá chạm ngưỡng thì tự nhắn báo kèm tin mới nhất về mã đó.'],['Báo cáo danh mục cuối tuần','File lệnh mua bán → bảng lãi/lỗ và tỷ trọng từng mã, tự cập nhật cuối tuần.']]},
+ vanphong:{t:'Văn phòng / kế toán / nhân sự',loai:['Làm báo cáo, bảng tính','Nhập liệu, chép dữ liệu','Soạn email, văn bản'],ex:[['Gộp báo cáo tuần','Nhiều file Excel từ các bộ phận → 1 báo cáo tổng hợp có biểu đồ, tự gửi email sếp sáng thứ 2.'],['Đọc hoá đơn','Ảnh/PDF hoá đơn → tự nhập vào bảng kế toán đúng cột.']]},
+ mkt:{t:'Marketing / nội dung',loai:['Soạn nội dung, bài đăng','Tổng hợp số liệu quảng cáo','Theo dõi đối thủ'],ex:[['Viết bài từ 1 ý tưởng','1 ý tưởng ngắn → 5 bài đăng cho Facebook, TikTok, Zalo theo giọng thương hiệu.'],['Báo cáo quảng cáo','Số liệu Meta Ads → bảng chi phí mỗi đơn kèm nhận xét, gửi mỗi sáng.']]},
+ giaoduc:{t:'Giáo viên / đào tạo',loai:['Soạn bài, đề kiểm tra','Chấm bài, nhận xét','Nhắc lịch, liên lạc phụ huynh'],ex:[['Soạn đề từ bài giảng','File bài giảng → 20 câu trắc nghiệm có đáp án, chia 3 mức độ.'],['Nhận xét học viên','Bảng điểm → đoạn nhận xét riêng cho từng học viên gửi phụ huynh.']]},
+ shop:{t:'Chủ shop / kinh doanh nhỏ',loai:['Quản lý đơn hàng, tồn kho','Trả lời tin nhắn khách','Đăng bài bán hàng'],ex:[['Gom đơn hàng','Đơn từ Shopee, Facebook, Zalo → 1 bảng chung, báo hàng sắp hết.'],['Đăng sản phẩm mới','Ảnh + giá sản phẩm → bài đăng có mô tả, đăng lên các kênh.']]},
+ khac:{t:'Lĩnh vực khác',loai:['Tổng hợp thông tin','Làm báo cáo, bảng tính','Trả lời tin nhắn, email'],ex:[['Tổng hợp thông tin','Các nguồn tin mình hay đọc → bản tóm tắt ngắn mỗi sáng.'],['Báo cáo định kỳ','Số liệu rải rác nhiều nơi → 1 báo cáo gọn tự cập nhật.']]}
+};
+const CHUNG=['Chưa rõ, muốn được gợi ý'];
+const TOOLS=['ChatGPT','Gemini','Claude','Copilot','Perplexity','Canva AI','Chưa dùng công cụ nào','Khác'];
+const CA=['Thứ 7 – 19/12, 20h–22h','Chủ nhật – 20/12, 20h–22h','Thứ 2 – 21/12, 20h–22h'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chip=(name,val,label,type='checkbox')=>`<label class="chip"><input type="${type}" name="${name}" value="${esc(val)}"><span>${esc(label)}</span></label>`;
+
+$('nghe').innerHTML=Object.entries(NGHE).map(([k,v])=>chip('nghe',k,v.t,'radio')).join('');
+$('tools').innerHTML=TOOLS.map(t=>chip('tools',t,t)).join('');
+$('ca').innerHTML=CA.map(c=>chip('ca',c,c,'radio')).join('');
+
+let step=0;const FILES=new WeakMap();
+const cur=()=>NGHE[(document.querySelector('[name=nghe]:checked')||{}).value||'khac'];
+function fillStep3(){
+ const n=cur();
+ const keep=[...document.querySelectorAll('[name=loai]:checked')].map(i=>i.value);
+ $('loai').innerHTML=[...n.loai,...CHUNG].map(l=>chip('loai',l,l)).join('');
+ document.querySelectorAll('[name=loai]').forEach(i=>{if(keep.includes(i.value))i.checked=true});
+ $('exTitle').textContent='Ví dụ cho ngành '+n.t.toLowerCase()+' – bấm để điền thử, rồi sửa theo ý bạn:';
+ $('ex').innerHTML=n.ex.map((e,i)=>`<button type="button" data-i="${i}"><b>${esc(e[0])}:</b> ${esc(e[1])}</button>`).join('');
+}
+$('ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=cur().ex[b.dataset.i];const t=[...document.querySelectorAll('.vx')].find(t=>!t.value.trim())||addTask().querySelector('.vx');t.value=x[0]+': '+x[1];grow(t);t.focus()});
+const kb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+function renum(){[...document.querySelectorAll('#tasks .box')].forEach((b,i,a)=>{b.querySelector('.n').textContent='Việc '+(i+1);b.querySelector('.x').hidden=a.length===1})}
+function drawFiles(b){b.querySelector('.files').innerHTML=FILES.get(b).map((f,i)=>`<li><span>📎 ${esc(f.name)} · ${kb(f.size)}</span><button type="button" class="x" data-f="${i}" aria-label="Bỏ file">✕</button></li>`).join('')}
+function addFiles(b,list){FILES.get(b).push(...list);drawFiles(b)}
+function addTask(){
+ const b=document.createElement('div');b.className='box';FILES.set(b,[]);
+ b.innerHTML=`<h3><span class="n"></span><button type="button" class="x rm">Xoá việc này</button></h3>
+<textarea class="vx" placeholder="Kể càng chi tiết càng tốt, viết dài bao nhiêu cũng được: hiện bạn làm việc này thế nào, mất bao lâu, dữ liệu nằm ở đâu, muốn nhận được gì cuối cùng..."></textarea>
+<label class="drop"><input type="file" multiple class="fx">📎 Đính kèm file ví dụ<small>Bấm để chọn hoặc kéo thả vào đây · Excel, Word, PDF, ảnh chụp màn hình… bao nhiêu file cũng được</small></label>
+<ul class="files"></ul>`;
+ $('tasks').appendChild(b);renum();return b;
+}
+const tasks=$('tasks');
+tasks.addEventListener('input',e=>{if(e.target.matches('.vx'))grow(e.target)});
+tasks.addEventListener('change',e=>{if(e.target.matches('.fx')){addFiles(e.target.closest('.box'),[...e.target.files]);e.target.value=''}});
+tasks.addEventListener('click',e=>{const b=e.target.closest('.box');if(!b)return;
+ if(e.target.closest('.rm')){b.remove();renum()}
+ else if(e.target.dataset.f!=null){FILES.get(b).splice(+e.target.dataset.f,1);drawFiles(b)}});
+['dragover','dragenter'].forEach(t=>tasks.addEventListener(t,e=>{const d=e.target.closest('.drop');if(d){e.preventDefault();d.classList.add('on')}}));
+['dragleave','drop'].forEach(t=>tasks.addEventListener(t,e=>{const d=e.target.closest('.drop');if(d){e.preventDefault();d.classList.remove('on');if(t==='drop')addFiles(d.closest('.box'),[...e.dataTransfer.files])}}));
+$('addBtn').addEventListener('click',()=>addTask().querySelector('.vx').focus());
+addTask();
+
+
+function show(){
+ document.querySelectorAll('.step').forEach(s=>s.hidden=+s.dataset.s!==step);
+ [...$('steps').children].forEach((s,i)=>s.className=i<step?'done':i===step?'on':'');
+ $('back').hidden=step===0||step===4;$('nav').hidden=step===4;
+ $('next').textContent=step===3?'Gửi đăng ký':'Tiếp tục →';
+ $('err').textContent='';
+ if(step===2)fillStep3();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function check(){ // không còn dùng: form không bắt buộc ô nào
+ const v=id=>$(id).value.trim();
+ if(step===0){
+  if(!v('ten'))return 'Bạn nhập họ tên giúp mình nhé.';
+  if(!/^0\d{9}$/.test(v('sdt').replace(/\s/g,'')))return 'Số điện thoại cần đủ 10 số, bắt đầu bằng 0.';
+  if(!v('zalo'))return 'Bạn nhập tên Zalo để Admin thêm vào nhóm nhé.';
+  if(!document.querySelector('[name=nghe]:checked'))return 'Bạn chọn 1 lĩnh vực gần nhất với mình nhé.';
+ }
+ if(step===1&&!document.querySelector('[name=tools]:checked'))return 'Chọn ít nhất 1 ô (kể cả "Chưa dùng công cụ nào").';
+ if(step===3){
+  if(!document.querySelector('[name=ca]:checked'))return 'Bạn chọn 1 ca cho Buổi 1 nhé.';
+  if(!$('camket').checked||!$('dongy').checked)return 'Bạn tích 2 ô xác nhận để hoàn tất.';
+ }
+ return '';
+}
+$('fm').addEventListener('submit',e=>{
+ e.preventDefault();
+  if(step===3){
+  const all=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(i=>i.value);
+  const data={ho_ten:$('ten').value.trim(),sdt:$('sdt').value.trim(),zalo:$('zalo').value.trim(),linh_vuc:cur().t,cong_viec:$('nghe2').value.trim(),cong_cu_ai:all('tools'),da_dung_ai:$('dung').value.trim(),loai_viec:all('loai'),viec:[...document.querySelectorAll('#tasks .box')].map(b=>({mo_ta:b.querySelector('.vx').value.trim(),file_dinh_kem:FILES.get(b).map(f=>f.name)})).filter(v=>v.mo_ta||v.file_dinh_kem.length),can_goi_y:$('chua').checked,ca_buoi_1:all('ca')[0]};
+  $('out').textContent=JSON.stringify(data,null,2);
+ }
+ step++;show();
+});
+$('steps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||step===4)return;step=[...$('steps').children].indexOf(b);show()});
+$('back').addEventListener('click',()=>{step--;show()});
+$('again').addEventListener('click',()=>{$('fm').reset();$('tasks').innerHTML='';addTask();step=0;show()});
+show();
+}
+</script>
+</body>
+</html>
