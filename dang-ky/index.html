@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=683d068b-f241-402a-ae09-290f5e8cf0ab
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đăng ký & Khảo sát – SIÊU ỨNG DỤNG AI</title>
+<meta name="claude:search" content="Trang đăng ký và khảo sát học viên khóa SIÊU ỨNG DỤNG AI. Người học điền thông tin, kinh nghiệm dùng AI, 3 việc muốn tự động hóa và xác nhận lịch học duy nhất qua 4 bước. Giao diện cam và đen, giống một form đăng ký khóa học.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1e1916; --navy2:#2b241f; --gold:#f2600f; --gold2:#ff9a4d;
+  --ink:#1e1916; --muted:#6e6259; --line:#ece3dc; --bg:#fbf6f2; --err:#d93c3c; --ok:#1f9d63;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(700px 420px at 92% 10%,rgba(255,200,140,.55),transparent 60%),linear-gradient(110deg,#f25a0c 0%,#ff7a24 45%,#ffab5c 100%);padding:22px 20px 120px;position:relative;overflow:hidden}
+.hero:after{content:'';position:absolute;width:560px;height:560px;right:-160px;top:-200px;border:1.5px solid rgba(255,255,255,.35);border-radius:50%}
+.top{max-width:1080px;margin:0 auto 34px;display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;font-size:17px}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#ff9a4d,#f2600f);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.35),0 6px 18px rgba(120,40,0,.35)}
+.logo svg{position:absolute;top:-7px;right:-7px;width:16px;height:16px}
+.top b{color:var(--navy)}
+.hin{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:center;position:relative;z-index:1}
+.badge{display:inline-block;background:var(--navy);color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;padding:8px 16px;border-radius:99px;margin-bottom:16px}
+.hero h1{font-size:clamp(40px,8vw,72px);font-weight:800;letter-spacing:-.03em;line-height:1.02;color:#fff}
+.hero h1 span{display:block;color:var(--navy)}
+.hero .tag{font-size:clamp(18px,3vw,24px);font-weight:700;color:#fff;margin-top:14px}
+.hero .sub{color:rgba(255,255,255,.9);font-size:15.5px;margin-top:4px}
+.lv{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 18px 40px -12px rgba(120,40,0,.4);transform:rotate(2deg)}
+.lv h3{font-size:13px;letter-spacing:.06em;color:#8a7a6e;font-weight:700;margin-bottom:6px}
+.lv div{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding:9px 0;font-weight:600;font-size:15.5px}
+.lv div:after{content:'✓';color:var(--gold);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{background:rgba(30,25,22,.14);border:1px solid rgba(255,255,255,.3);padding:6px 13px;border-radius:99px;font-size:13px;color:#fff;font-weight:500}
+@media(max-width:760px){.hin{grid-template-columns:1fr}.lv{transform:none;max-width:340px}}
+.wrap{max-width:720px;margin:-70px auto 40px;position:relative;z-index:2;padding:0 16px}
+.card{background:#fff;border-radius:20px;box-shadow:0 20px 50px -20px rgba(60,30,10,.25),0 2px 6px rgba(60,30,10,.05);overflow:hidden}
+.steps{display:flex;padding:22px 24px 0;gap:6px}
+.st{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-weight:500}
+.st .bar{height:5px;border-radius:9px;background:var(--line);margin-bottom:8px;transition:.35s}
+.st.on .bar{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.st.on{color:var(--ink);font-weight:600}
+.body{padding:26px 28px 8px}
+.pane{display:none;animation:fade .35s ease}
+.pane.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{font-size:21px;font-weight:700;margin-bottom:4px}
+.lead{color:var(--muted);font-size:14.5px;margin-bottom:22px}
+.info{background:#fff4ec;border:1px solid #fbd6bd;border-radius:var(--r);padding:16px 18px;font-size:14px;margin-bottom:24px}
+.info b{color:var(--navy)}
+.info ul{margin:8px 0 0 18px}
+.info li{margin:3px 0}
+.f{margin-bottom:20px}
+label.q{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label.q i{color:var(--err);font-style:normal;margin-left:2px}
+.hint{font-size:13px;color:var(--muted);margin:-2px 0 8px}
+input[type=text],input[type=tel],textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;color:var(--ink);background:#fff;transition:.2s}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--navy2);box-shadow:0 0 0 4px rgba(242,96,15,.09)}
+.f.bad input,.f.bad textarea,.f.bad .opts{border-color:var(--err)}
+.msg{display:none;color:var(--err);font-size:13px;margin-top:6px}
+.f.bad .msg{display:block}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;border:1.5px solid transparent;border-radius:12px}
+.opt{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0}
+.opt span{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;font-size:14.5px;transition:.15s;height:100%}
+.opt span:before{content:'';width:18px;height:18px;flex:none;border:2px solid #b8c2d4;border-radius:5px;transition:.15s}
+.opt input[type=radio]+span:before{border-radius:50%}
+.opt input:checked+span{border-color:var(--navy2);background:#fff3ea;font-weight:600}
+.opt input:checked+span:before{background:var(--navy2);border-color:var(--navy2);box-shadow:inset 0 0 0 3px #fff}
+.opt input:focus-visible+span{box-shadow:0 0 0 4px rgba(242,96,15,.12)}
+.opts.wide{grid-template-columns:1fr}
+.opt span.ca{flex-wrap:wrap;line-height:1.3}
+.ca small{display:block;width:100%;padding-left:28px;color:var(--muted);font-weight:400;font-size:12.5px}
+.khoa{grid-column:1/-1;font-weight:700;font-size:13px;color:var(--gold);margin-top:4px}
+.other{margin-top:10px;display:none}
+.job{border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 2px;margin-bottom:18px;position:relative}
+.job .num{position:absolute;top:-13px;left:16px;background:var(--navy);color:var(--gold2);font-weight:700;font-size:12.5px;padding:3px 12px;border-radius:99px}
+.nav{display:flex;justify-content:space-between;gap:12px;padding:8px 28px 28px}
+button{font:inherit;font-weight:600;font-size:15px;border:0;border-radius:12px;padding:13px 22px;cursor:pointer;transition:.2s}
+.back{background:#eef1f7;color:var(--ink)}
+.back:hover{background:#e3e8f2}
+.next{background:var(--navy);color:#fff;margin-left:auto;min-width:150px}
+.next:hover{background:var(--navy2);transform:translateY(-1px)}
+.next.gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#fff}
+button:disabled{opacity:.6;cursor:wait;transform:none}
+.done{text-align:center;padding:56px 28px}
+.tick{width:76px;height:76px;border-radius:50%;background:#e8f7ef;color:var(--ok);display:grid;place-items:center;margin:0 auto 18px;font-size:38px}
+.done h2{font-size:24px}
+.done p{color:var(--muted);max-width:440px;margin:8px auto 0}
+.alert{display:none;background:#fdecec;color:#a42b2b;border-radius:12px;padding:12px 14px;font-size:14px;margin:0 28px 14px}
+.hp{position:absolute;left:-9999px}
+footer{text-align:center;color:#8a95ab;font-size:12.5px;padding:0 16px 30px}
+@media(max-width:560px){.body{padding:22px 18px 4px}.nav{padding:6px 18px 22px}.alert{margin:0 18px 14px}.st small{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="top"><div class="logo">AI<svg viewBox="0 0 24 24"><path fill="#fff" d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg></div><span>Siêu Ứng Dụng <b>AI</b></span></div>
+  <div class="hin">
+    <div>
+      <div class="badge">KHÓA HỌC AI ỨNG DỤNG THỰC TẾ</div>
+      <h1>Học trước <span>trả tiền sau</span></h1>
+      <p class="tag">Thấy đáng bao nhiêu, trả bấy nhiêu</p>
+      <p class="sub">Học xong thấy không có giá trị thì không trả</p>
+      <div class="chips"><div class="chip">20h–22h</div><div class="chip">3 buổi thực hành</div><div class="chip">Tặng bộ workflow</div></div>
+    </div>
+    <div class="lv"><h3>3 CẤP ĐỘ ỨNG DỤNG AI</h3><div>Automation</div><div>Agent làm thay</div><div>App riêng của bạn</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="card" id="card">
+  <div class="steps" id="steps">
+    <div class="st on"><div class="bar"></div><small>Thông tin</small></div>
+    <div class="st"><div class="bar"></div><small>Kinh nghiệm AI</small></div>
+    <div class="st"><div class="bar"></div><small>3 việc thủ công</small></div>
+    <div class="st"><div class="bar"></div><small>Xác nhận</small></div>
+  </div>
+
+  <form id="frm" novalidate>
+  <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off">
+  <div class="body">
+
+    <!-- BƯỚC 1 -->
+    <section class="pane show" data-step="0">
+      <h2>Đăng ký &amp; Khảo sát</h2>
+      <p class="lead">Mất khoảng 5 phút. Thông tin giúp Admin thiết kế buổi học sát với công việc của bạn.</p>
+      <div class="info">
+        <b>Lịch học duy nhất, 20h–22h</b>
+        <ul>
+          <li><b>Buổi 1 (Automation):</b> Thứ 2, 21/12</li>
+          <li><b>Buổi 2 (Agent):</b> Thứ 5, 24/12</li>
+          <li><b>Buổi 3 (App):</b> Chủ nhật, 27/12</li>
+          <li>Học xong cả 3 buổi được tặng bộ workflow đóng gói sẵn.</li>
+        </ul>
+        <div style="margin-top:8px">⏰ <b>Hạn nộp khảo sát:</b> 23h59 Chủ nhật 20/12. Chưa nộp thì không vào lớp.</div>
+      </div>
+      <div class="f"><label class="q" for="hoTen">Họ và tên<i>*</i></label>
+        <input type="text" id="hoTen" name="hoTen" autocomplete="name" data-req><div class="msg">Vui lòng nhập họ tên</div></div>
+      <div class="f"><label class="q" for="sdt">Số điện thoại<i>*</i></label>
+        <input type="tel" id="sdt" name="sdt" inputmode="numeric" maxlength="10" placeholder="VD: 0901234567" data-req data-phone><div class="msg">Nhập số điện thoại 10 số, bắt đầu bằng 0</div></div>
+      <div class="f"><label class="q" for="zalo">Tên Zalo<i>*</i></label>
+        <p class="hint">Để Admin tìm và thêm bạn vào nhóm</p>
+        <input type="text" id="zalo" name="zalo" data-req><div class="msg">Vui lòng nhập tên Zalo</div></div>
+      <div class="f"><label class="q" for="ngheNghiep">Nghề nghiệp / công việc hiện tại<i>*</i></label>
+        <input type="text" id="ngheNghiep" name="ngheNghiep" data-req><div class="msg">Vui lòng nhập nghề nghiệp</div></div>
+    </section>
+
+    <!-- BƯỚC 2 -->
+    <section class="pane" data-step="1">
+      <h2>Kinh nghiệm dùng AI</h2>
+      <p class="lead">Không có đúng sai. Cứ ghi thật để Admin chọn độ khó phù hợp.</p>
+      <div class="f" data-group="congCuAI"><label class="q">Bạn đã dùng công cụ AI nào?<i>*</i></label>
+        <p class="hint">Chọn tất cả công cụ bạn đã dùng</p>
+        <div class="opts" id="aiOpts"></div>
+        <input type="text" class="other" id="aiKhac" placeholder="Ghi tên công cụ khác">
+        <div class="msg">Chọn ít nhất 1 lựa chọn</div></div>
+      <div class="f"><label class="q" for="daApDung">Bạn đã áp dụng AI vào việc gì?<i>*</i></label>
+        <p class="hint">Ghi ngắn gọn. Chưa áp dụng thì ghi "Chưa".</p>
+        <textarea id="daApDung" name="daApDung" data-req></textarea><div class="msg">Vui lòng trả lời câu này</div></div>
+    </section>
+
+    <!-- BƯỚC 3 -->
+    <section class="pane" data-step="2">
+      <h2>3 việc thủ công bạn muốn tự động hóa</h2>
+      <p class="lead">Đây là phần quan trọng nhất: Admin sẽ dùng chính các việc này làm ví dụ trong lớp. Mỗi việc ghi rõ <b>đầu vào</b> (bạn đang có gì) và <b>đầu ra</b> (bạn muốn nhận được gì).</p>
+      <div id="jobs"></div>
+      <div class="f"><label class="q" for="viecKhac">Việc khác muốn tự động hóa (nếu có)</label>
+        <textarea id="viecKhac" name="viecKhac"></textarea></div>
+    </section>
+
+    <!-- BƯỚC 4 -->
+    <section class="pane" data-step="3">
+      <h2>Xác nhận tham gia</h2>
+      <p class="lead">Khóa học 3 buổi: Thứ 2 21/12, Thứ 5 24/12, Chủ nhật 27/12, từ 20h đến 22h. Phải học đủ cả 3 buổi.</p>
+      <div class="f" data-group="camKet"><label class="q">Cam kết<i>*</i></label>
+        <div class="opts wide"><label class="opt"><input type="checkbox" name="camKet" value="Tôi cam kết đi học đầy đủ cả 3 buổi; nếu cần vào muộn hoặc về sớm sẽ xin phép trước giờ học."><span>Tôi cam kết đi học đầy đủ cả 3 buổi; nếu cần vào muộn hoặc về sớm sẽ xin phép trước giờ học.</span></label></div>
+        <div class="msg">Vui lòng tích để xác nhận</div></div>
+      <div class="f" data-group="dongY"><label class="q">Đồng ý sử dụng thông tin<i>*</i></label>
+        <div class="opts wide"><label class="opt"><input type="checkbox" name="dongY" value="Tôi đồng ý cho sử dụng thông tin trên chỉ để hiểu nhu cầu học và liên hệ về khóa học."><span>Tôi đồng ý cho sử dụng thông tin trên chỉ để hiểu nhu cầu học và liên hệ về khóa học.</span></label></div>
+        <div class="msg">Vui lòng tích để xác nhận</div></div>
+    </section>
+  </div>
+  <div class="alert" id="alert"></div>
+  <div class="nav" id="nav">
+    <button type="button" class="back" id="btnBack" style="visibility:hidden">← Quay lại</button>
+    <button type="button" class="next" id="btnNext">Tiếp tục →</button>
+  </div>
+  </form>
+
+  <div class="done" id="done" style="display:none">
+    <div class="tick">✓</div>
+    <h2>Cảm ơn bạn đã đăng ký!</h2>
+    <p>Admin sẽ nhắn xác nhận và thêm bạn vào nhóm Zalo trong vòng 24 giờ.</p>
+  </div>
+</div>
+</main>
+<footer>© Siêu Ứng Dụng AI · Học trước trả tiền sau</footer>
+
+<script>
+/* === DÁN LINK WEB APP APPS SCRIPT VÀO ĐÂY (chỉ cần khi đặt web ở Netlify/GitHub Pages) === */
+var API_URL = 'https://script.google.com/macros/s/AKfycbzWGcb-xEnnRwXPpO_U-ymPzDbcCIOjDT8k6LVRvuQOAs6VU8l7vZ0GJEygYzAr9-z30w/exec';
+/* true = bản xem trước: không bắt buộc điền, bấm Gửi không ghi dữ liệu. Dùng thật phải để false */
+var XEM_TRUOC = false;
+
+var AI = ['ChatGPT','Gemini','Claude','Copilot','Perplexity','Canva AI','Chưa dùng công cụ nào','Khác'];
+var aiBox = document.getElementById('aiOpts');
+AI.forEach(function(t){
+  aiBox.insertAdjacentHTML('beforeend','<label class="opt"><input type="checkbox" name="congCuAI" value="'+t+'"><span>'+t+'</span></label>');
+});
+aiBox.addEventListener('change',function(){
+  var k = aiBox.querySelector('input[value="Khác"]').checked;
+  document.getElementById('aiKhac').style.display = k ? 'block' : 'none';
+});
+
+var VD = [
+  ['Trả lời tin nhắn khách hỏi giá','Tin nhắn khách trên Zalo/Fanpage, bảng giá file Excel','Câu trả lời soạn sẵn đúng giá, đúng giọng thương hiệu, chỉ việc bấm gửi'],
+];
+var jobs = document.getElementById('jobs');
+for (var i=1;i<=3;i++){
+  jobs.insertAdjacentHTML('beforeend',
+   '<div class="job"><div class="num">Việc '+i+'</div>'+
+   '<div class="f"><label class="q" for="viec'+i+'Ten">Tên công việc<i>*</i></label><p class="hint">VD: '+VD[0][0]+'</p><input type="text" id="viec'+i+'Ten" name="viec'+i+'Ten" data-req><div class="msg">Vui lòng nhập tên công việc</div></div>'+
+   '<div class="f"><label class="q" for="viec'+i+'Vao">Đầu vào<i>*</i></label><p class="hint">VD: '+VD[0][1]+'</p><textarea id="viec'+i+'Vao" name="viec'+i+'Vao" data-req></textarea><div class="msg">Vui lòng nhập đầu vào</div></div>'+
+   '<div class="f"><label class="q" for="viec'+i+'Ra">Đầu ra mong muốn<i>*</i></label><p class="hint">VD: '+VD[0][2]+'</p><textarea id="viec'+i+'Ra" name="viec'+i+'Ra" data-req></textarea><div class="msg">Vui lòng nhập đầu ra mong muốn</div></div>'+
+   '</div>');
+}
+
+
+/* ===== Lịch ca Buổi 1: đọc từ tab "Lịch khóa" trong Sheet ===== */
+var CHO_KHOA_SAU = 'Chờ lịch khóa tiếp theo';
+var CA_DUY_NHAT = 'Khóa 1 – Thứ 2 21/12/2026';
+var MAU_LICH = [ // chỉ dùng cho bản xem trước
+  {giaTri:'Khóa 1 – Thứ 7 19/12/2026',khoa:'Khóa 1',thu:'Thứ 7',ngay:'19/12/2026',gio:'20h–22h'},
+  {giaTri:'Khóa 1 – Chủ nhật 20/12/2026',khoa:'Khóa 1',thu:'Chủ nhật',ngay:'20/12/2026',gio:'20h–22h'},
+  {giaTri:'Khóa 1 – Thứ 2 21/12/2026',khoa:'Khóa 1',thu:'Thứ 2',ngay:'21/12/2026',gio:'20h–22h'}
+];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function veLich(ds){
+  var box = document.getElementById('caOpts'), html = '', khoa = '';
+  (ds||[]).forEach(function(x){
+    if (x.khoa !== khoa){ khoa = x.khoa; html += '<div class="khoa">'+esc(khoa)+'</div>'; }
+    html += '<label class="opt"><input type="radio" name="caBuoi1" value="'+esc(x.giaTri)+'"><span class="ca">'+esc(x.thu)+' – '+esc(x.ngay.slice(0,5))+
+      '<small>'+esc(x.gio)+'</small></span></label>';
+  });
+  if (!html) html = '<p class="hint" style="grid-column:1/-1">Hiện chưa mở lịch khóa mới. Bạn cứ gửi khảo sát, Admin sẽ báo lịch khi mở khóa.</p>'+
+    '<label class="opt"><input type="radio" name="caBuoi1" value="'+CHO_KHOA_SAU+'"><span>'+CHO_KHOA_SAU+'</span></label>';
+  box.innerHTML = html;
+}
+function taiLich(){
+  if (XEM_TRUOC) return veLich(MAU_LICH);
+  if (window.google && google.script && google.script.run)
+    return google.script.run.withSuccessHandler(veLich).withFailureHandler(function(){veLich([])}).layLich();
+  fetch(API_URL+'?action=lich').then(function(r){return r.json()}).then(veLich).catch(function(){veLich([])});
+}
+/* Lịch duy nhất: không tải ca, tự điền ca Buổi 1 = Thứ 2 21/12 */
+
+var panes = document.querySelectorAll('.pane'), sts = document.querySelectorAll('.st');
+var step = 0, frm = document.getElementById('frm');
+var btnNext = document.getElementById('btnNext'), btnBack = document.getElementById('btnBack');
+
+function show(n){
+  step = n;
+  panes.forEach(function(p,i){p.classList.toggle('show',i===n)});
+  sts.forEach(function(s,i){s.classList.toggle('on',i<=n)});
+  btnBack.style.visibility = n ? 'visible' : 'hidden';
+  btnNext.textContent = n===panes.length-1 ? 'Gửi đăng ký' : 'Tiếp tục →';
+  btnNext.classList.toggle('gold', n===panes.length-1);
+  document.getElementById('card').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function checked(name){return [].slice.call(frm.querySelectorAll('input[name="'+name+'"]:checked')).map(function(x){return x.value})}
+
+function valid(pane){
+  if (XEM_TRUOC) return true;
+  var ok = true, first = null;
+  pane.querySelectorAll('[data-req]').forEach(function(el){
+    var v = el.value.trim(), bad = !v;
+    if (el.hasAttribute('data-phone')) bad = !/^0\d{9}$/.test(v.replace(/\s/g,''));
+    el.closest('.f').classList.toggle('bad',bad);
+    if (bad){ok=false; first = first || el;}
+  });
+  pane.querySelectorAll('[data-group]').forEach(function(g){
+    var c = checked(g.getAttribute('data-group')), bad = !c.length;
+    if (g.getAttribute('data-group')==='congCuAI' && c.indexOf('Khác')>-1 && !document.getElementById('aiKhac').value.trim()) bad = true;
+    g.classList.toggle('bad',bad);
+    if (bad){ok=false; first = first || g;}
+  });
+  if (first) first.scrollIntoView({behavior:'smooth',block:'center'});
+  return ok;
+}
+
+frm.addEventListener('input',function(e){var f=e.target.closest('.f'); if(f) f.classList.remove('bad')});
+frm.addEventListener('change',function(e){var f=e.target.closest('.f'); if(f) f.classList.remove('bad')});
+document.getElementById('sdt').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'')});
+
+btnBack.onclick = function(){ show(step-1) };
+btnNext.onclick = function(){
+  if (!valid(panes[step])) return;
+  if (step < panes.length-1) return show(step+1);
+  submit();
+};
+
+function collect(){
+  var d = {};
+  frm.querySelectorAll('input[type=text],input[type=tel],textarea').forEach(function(el){ if(el.name) d[el.name]=el.value.trim() });
+  var ai = checked('congCuAI').map(function(v){ return v==='Khác' ? document.getElementById('aiKhac').value.trim() : v });
+  d.congCuAI = ai.join(', ');
+  d.caBuoi1 = CA_DUY_NHAT;
+  d.camKet = checked('camKet').join(', ');
+  d.dongY = checked('dongY').join(', ');
+  return d;
+}
+
+function finish(res){
+  btnNext.disabled = false;
+  if (res && res.ok){
+    frm.style.display='none'; document.getElementById('steps').style.display='none';
+    document.getElementById('done').style.display='block';
+    document.getElementById('card').scrollIntoView({behavior:'smooth'});
+  } else { fail(res && res.loi); }
+}
+function fail(m){
+  btnNext.disabled = false; btnNext.textContent = 'Gửi đăng ký';
+  var a = document.getElementById('alert');
+  a.textContent = 'Chưa gửi được' + (m ? ' (' + m + ')' : '') + '. Bạn kiểm tra mạng và bấm Gửi lại nhé.';
+  a.style.display = 'block';
+}
+
+function submit(){
+  document.getElementById('alert').style.display='none';
+  btnNext.disabled = true; btnNext.textContent = 'Đang gửi...';
+  var d = collect();
+  if (XEM_TRUOC) return setTimeout(function(){finish({ok:true})},600);
+  if (window.google && google.script && google.script.run){
+    google.script.run.withSuccessHandler(finish).withFailureHandler(function(e){fail(e.message)}).ghiDuLieu(d);
+  } else {
+    fetch(API_URL,{method:'POST',body:JSON.stringify(d)})
+      .then(function(r){return r.json()}).then(finish)
+      .catch(function(){fail()});
+  }
+}
+</script>
+</body>
+</html>
