@@ -118,7 +118,7 @@ footer{text-align:center;color:#8a95ab;font-size:12.5px;padding:0 16px 30px}
   <div class="steps" id="steps">
     <div class="st on"><div class="bar"></div><small>Thông tin</small></div>
     <div class="st"><div class="bar"></div><small>Kinh nghiệm AI</small></div>
-    <div class="st"><div class="bar"></div><small>3 việc thủ công</small></div>
+    <div class="st"><div class="bar"></div><small>Việc thủ công</small></div>
     <div class="st"><div class="bar"></div><small>Xác nhận</small></div>
   </div>
 
@@ -167,8 +167,8 @@ footer{text-align:center;color:#8a95ab;font-size:12.5px;padding:0 16px 30px}
 
     <!-- BƯỚC 3 -->
     <section class="pane" data-step="2">
-      <h2>3 việc thủ công bạn muốn tự động hóa</h2>
-      <p class="lead">Đây là phần quan trọng nhất: Admin sẽ dùng chính các việc này làm ví dụ trong lớp. Mỗi việc ghi rõ <b>đầu vào</b> (bạn đang có gì) và <b>đầu ra</b> (bạn muốn nhận được gì).</p>
+      <h2>Việc thủ công bạn muốn tự động hóa</h2>
+      <p class="lead">Đây là phần quan trọng nhất: Admin sẽ dùng chính các việc này làm ví dụ trong lớp. Mỗi việc ghi rõ <b>đầu vào</b> (bạn đang có gì) và <b>đầu ra</b> (bạn muốn nhận được gì). <b>Chỉ cần điền 1 việc</b>, có thêm thì điền việc 2, việc 3.</p>
       <div id="jobs"></div>
       <div class="f"><label class="q" for="viecKhac">Việc khác muốn tự động hóa (nếu có)</label>
         <textarea id="viecKhac" name="viecKhac"></textarea></div>
@@ -223,11 +223,12 @@ var VD = [
 ];
 var jobs = document.getElementById('jobs');
 for (var i=1;i<=3;i++){
+  var SAO = i===1 ? '<i>*</i>' : '', REQ = i===1 ? ' data-req' : ' data-opt="'+i+'"';
   jobs.insertAdjacentHTML('beforeend',
-   '<div class="job"><div class="num">Việc '+i+'</div>'+
-   '<div class="f"><label class="q" for="viec'+i+'Ten">Tên công việc<i>*</i></label><p class="hint">VD: '+VD[0][0]+'</p><input type="text" id="viec'+i+'Ten" name="viec'+i+'Ten" data-req><div class="msg">Vui lòng nhập tên công việc</div></div>'+
-   '<div class="f"><label class="q" for="viec'+i+'Vao">Đầu vào<i>*</i></label><p class="hint">VD: '+VD[0][1]+'</p><textarea id="viec'+i+'Vao" name="viec'+i+'Vao" data-req></textarea><div class="msg">Vui lòng nhập đầu vào</div></div>'+
-   '<div class="f"><label class="q" for="viec'+i+'Ra">Đầu ra mong muốn<i>*</i></label><p class="hint">VD: '+VD[0][2]+'</p><textarea id="viec'+i+'Ra" name="viec'+i+'Ra" data-req></textarea><div class="msg">Vui lòng nhập đầu ra mong muốn</div></div>'+
+   '<div class="job"><div class="num">Việc '+i+(i>1?' <span style="font-weight:400;opacity:.7">(không bắt buộc, điền nếu muốn)</span>':'')+'</div>'+
+   '<div class="f"><label class="q" for="viec'+i+'Ten">Tên công việc'+SAO+'</label><p class="hint">VD: '+VD[0][0]+'</p><input type="text" id="viec'+i+'Ten" name="viec'+i+'Ten"'+REQ+'><div class="msg">Vui lòng nhập tên công việc</div></div>'+
+   '<div class="f"><label class="q" for="viec'+i+'Vao">Đầu vào'+SAO+'</label><p class="hint">VD: '+VD[0][1]+'</p><textarea id="viec'+i+'Vao" name="viec'+i+'Vao"'+REQ+'></textarea><div class="msg">Vui lòng nhập đầu vào</div></div>'+
+   '<div class="f"><label class="q" for="viec'+i+'Ra">Đầu ra mong muốn'+SAO+'</label><p class="hint">VD: '+VD[0][2]+'</p><textarea id="viec'+i+'Ra" name="viec'+i+'Ra"'+REQ+'></textarea><div class="msg">Vui lòng nhập đầu ra mong muốn</div></div>'+
    '</div>');
 }
 
@@ -284,6 +285,16 @@ function valid(pane){
     if (el.hasAttribute('data-phone')) bad = !/^0\d{9}$/.test(v.replace(/\s/g,''));
     el.closest('.f').classList.toggle('bad',bad);
     if (bad){ok=false; first = first || el;}
+  });
+  // Việc 2, 3 không bắt buộc; nhưng đã gõ 1 ô của việc đó thì phải điền đủ 3 ô
+  [2,3].forEach(function(n){
+    var els = pane.querySelectorAll('[data-opt="'+n+'"]'); if (!els.length) return;
+    var coGo = [].some.call(els,function(e){return e.value.trim()});
+    els.forEach(function(el){
+      var bad = coGo && !el.value.trim();
+      el.closest('.f').classList.toggle('bad',bad);
+      if (bad){ok=false; first = first || el;}
+    });
   });
   pane.querySelectorAll('[data-group]').forEach(function(g){
     var c = checked(g.getAttribute('data-group')), bad = !c.length;
