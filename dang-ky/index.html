@@ -140,14 +140,14 @@ footer{text-align:center;color:#8a95ab;font-size:12.5px;padding:0 16px 30px}
         </ul>
         <div style="margin-top:8px">⏰ <b>Hạn nộp khảo sát:</b> 23h59 Chủ nhật 20/12. Chưa nộp thì không vào lớp.</div>
       </div>
-      <div class="f"><label class="q" for="hoTen">Họ và tên<i>*</i></label>
+      <div class="f"><label class="q" for="hoTen">Họ và tên</label>
         <input type="text" id="hoTen" name="hoTen" autocomplete="name" data-req><div class="msg">Vui lòng nhập họ tên</div></div>
-      <div class="f"><label class="q" for="sdt">Số điện thoại<i>*</i></label>
+      <div class="f"><label class="q" for="sdt">Số điện thoại</label>
         <input type="tel" id="sdt" name="sdt" inputmode="numeric" maxlength="10" placeholder="VD: 0901234567" data-req data-phone><div class="msg">Nhập số điện thoại 10 số, bắt đầu bằng 0</div></div>
-      <div class="f"><label class="q" for="zalo">Tên Zalo<i>*</i></label>
+      <div class="f"><label class="q" for="zalo">Tên Zalo</label>
         <p class="hint">Để Admin tìm và thêm bạn vào nhóm</p>
         <input type="text" id="zalo" name="zalo" data-req><div class="msg">Vui lòng nhập tên Zalo</div></div>
-      <div class="f"><label class="q" for="ngheNghiep">Nghề nghiệp / công việc hiện tại<i>*</i></label>
+      <div class="f"><label class="q" for="ngheNghiep">Nghề nghiệp / công việc hiện tại</label>
         <input type="text" id="ngheNghiep" name="ngheNghiep" data-req><div class="msg">Vui lòng nhập nghề nghiệp</div></div>
     </section>
 
@@ -155,12 +155,12 @@ footer{text-align:center;color:#8a95ab;font-size:12.5px;padding:0 16px 30px}
     <section class="pane" data-step="1">
       <h2>Kinh nghiệm dùng AI</h2>
       <p class="lead">Không có đúng sai. Cứ ghi thật để Admin chọn độ khó phù hợp.</p>
-      <div class="f" data-group="congCuAI"><label class="q">Bạn đã dùng công cụ AI nào?<i>*</i></label>
+      <div class="f" data-group="congCuAI"><label class="q">Bạn đã dùng công cụ AI nào?</label>
         <p class="hint">Chọn tất cả công cụ bạn đã dùng</p>
         <div class="opts" id="aiOpts"></div>
         <input type="text" class="other" id="aiKhac" placeholder="Ghi tên công cụ khác">
         <div class="msg">Chọn ít nhất 1 lựa chọn</div></div>
-      <div class="f"><label class="q" for="daApDung">Bạn đã áp dụng AI vào việc gì?<i>*</i></label>
+      <div class="f"><label class="q" for="daApDung">Bạn đã áp dụng AI vào việc gì?</label>
         <p class="hint">Ghi ngắn gọn. Chưa áp dụng thì ghi "Chưa".</p>
         <textarea id="daApDung" name="daApDung" data-req></textarea><div class="msg">Vui lòng trả lời câu này</div></div>
     </section>
@@ -178,10 +178,10 @@ footer{text-align:center;color:#8a95ab;font-size:12.5px;padding:0 16px 30px}
     <section class="pane" data-step="3">
       <h2>Xác nhận tham gia</h2>
       <p class="lead">Khóa học 3 buổi: Thứ 2 21/12, Thứ 5 24/12, Chủ nhật 27/12, từ 20h đến 22h. Phải học đủ cả 3 buổi.</p>
-      <div class="f" data-group="camKet"><label class="q">Cam kết<i>*</i></label>
+      <div class="f" data-group="camKet"><label class="q">Cam kết</label>
         <div class="opts wide"><label class="opt"><input type="checkbox" name="camKet" value="Tôi cam kết đi học đầy đủ cả 3 buổi; nếu cần vào muộn hoặc về sớm sẽ xin phép trước giờ học."><span>Tôi cam kết đi học đầy đủ cả 3 buổi; nếu cần vào muộn hoặc về sớm sẽ xin phép trước giờ học.</span></label></div>
         <div class="msg">Vui lòng tích để xác nhận</div></div>
-      <div class="f" data-group="dongY"><label class="q">Đồng ý sử dụng thông tin<i>*</i></label>
+      <div class="f" data-group="dongY"><label class="q">Đồng ý sử dụng thông tin</label>
         <div class="opts wide"><label class="opt"><input type="checkbox" name="dongY" value="Tôi đồng ý cho sử dụng thông tin trên chỉ để hiểu nhu cầu học và liên hệ về khóa học."><span>Tôi đồng ý cho sử dụng thông tin trên chỉ để hiểu nhu cầu học và liên hệ về khóa học.</span></label></div>
         <div class="msg">Vui lòng tích để xác nhận</div></div>
     </section>
@@ -223,9 +223,9 @@ var VD = [
 ];
 var jobs = document.getElementById('jobs');
 for (var i=1;i<=3;i++){
-  var SAO = i===1 ? '<i>*</i>' : '', REQ = i===1 ? ' data-req' : ' data-opt="'+i+'"';
+  var SAO = '', REQ = i===1 ? ' data-req' : ' data-opt="'+i+'"';
   jobs.insertAdjacentHTML('beforeend',
-   '<div class="job"><div class="num">Việc '+i+(i>1?' <span style="font-weight:400;opacity:.7">(không bắt buộc, điền nếu muốn)</span>':'')+'</div>'+
+   '<div class="job"><div class="num">Việc '+i+' <span style="font-weight:400;opacity:.7">(không bắt buộc, điền nếu muốn)</span>'+'</div>'+
    '<div class="f"><label class="q" for="viec'+i+'Ten">Tên công việc'+SAO+'</label><p class="hint">VD: '+VD[0][0]+'</p><input type="text" id="viec'+i+'Ten" name="viec'+i+'Ten"'+REQ+'><div class="msg">Vui lòng nhập tên công việc</div></div>'+
    '<div class="f"><label class="q" for="viec'+i+'Vao">Đầu vào'+SAO+'</label><p class="hint">VD: '+VD[0][1]+'</p><textarea id="viec'+i+'Vao" name="viec'+i+'Vao"'+REQ+'></textarea><div class="msg">Vui lòng nhập đầu vào</div></div>'+
    '<div class="f"><label class="q" for="viec'+i+'Ra">Đầu ra mong muốn'+SAO+'</label><p class="hint">VD: '+VD[0][2]+'</p><textarea id="viec'+i+'Ra" name="viec'+i+'Ra"'+REQ+'></textarea><div class="msg">Vui lòng nhập đầu ra mong muốn</div></div>'+
@@ -278,6 +278,7 @@ function show(n){
 function checked(name){return [].slice.call(frm.querySelectorAll('input[name="'+name+'"]:checked')).map(function(x){return x.value})}
 
 function valid(pane){
+  return true; // 19/12/2026: bỏ hết bắt buộc, bấm Gửi là gửi
   if (XEM_TRUOC) return true;
   var ok = true, first = null;
   pane.querySelectorAll('[data-req]').forEach(function(el){
@@ -325,6 +326,9 @@ function collect(){
   d.caBuoi1 = CA_DUY_NHAT;
   d.camKet = checked('camKet').join(', ');
   d.dongY = checked('dongY').join(', ');
+  // Máy chủ còn kiểm tra ô bắt buộc: ô nào bỏ trống thì gửi '(không điền)' để vẫn gửi được
+  Object.keys(d).forEach(function(k){ if (!d[k] && k!=='website') d[k] = '(không điền)'; });
+  ['hoTen','sdt','zalo','ngheNghiep','daApDung','viecKhac','congCuAI','camKet','dongY'].concat([1,2,3].reduce(function(a,n){return a.concat(['viec'+n+'Ten','viec'+n+'Vao','viec'+n+'Ra'])},[])).forEach(function(k){ if (!d[k]) d[k] = '(không điền)'; });
   return d;
 }
 
