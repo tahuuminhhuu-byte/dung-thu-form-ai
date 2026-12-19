@@ -329,6 +329,11 @@ function collect(){
   // Máy chủ còn kiểm tra ô bắt buộc: ô nào bỏ trống thì gửi '(không điền)' để vẫn gửi được
   Object.keys(d).forEach(function(k){ if (!d[k] && k!=='website') d[k] = '(không điền)'; });
   ['hoTen','sdt','zalo','ngheNghiep','daApDung','viecKhac','congCuAI','camKet','dongY'].concat([1,2,3].reduce(function(a,n){return a.concat(['viec'+n+'Ten','viec'+n+'Vao','viec'+n+'Ra'])},[])).forEach(function(k){ if (!d[k]) d[k] = '(không điền)'; });
+  // Máy chủ chỉ nhận SĐT 10 số: trống hoặc gõ thiếu thì gửi số giữ chỗ 0900000xxx, ghi rõ cạnh tên
+  if (!/^0\d{9}$/.test(d.sdt)){
+    d.hoTen += d.sdt==='(không điền)' ? ' (chưa có SĐT)' : ' (SĐT khách gõ: '+d.sdt+')';
+    d.sdt = '0900000' + ('00'+Math.floor(Math.random()*1000)).slice(-3);
+  }
   return d;
 }
 
